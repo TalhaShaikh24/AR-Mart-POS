@@ -4535,22 +4535,22 @@ input:checked + .f-slider::before { transform: translateX(16px); }
 }
 
 /* Items Table */
-/* Items Table */
 .rcpt-items-table {
   width: 100%;
-  table-layout: fixed;
+  table-layout: auto;
   border-collapse: collapse;
-  font-size: 7.8pt;
+  font-size: 6.8pt;
   margin: 3px 0;
   box-sizing: border-box;
 }
 
 .rcpt-items-table th {
-  padding: 4px 1px;
+  padding: 4px 3px;
   font-weight: 800;
-  font-size: 7.2pt;
-  letter-spacing: 0.03em;
+  font-size: 6.2pt;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
+  text-align: left;
   color: #000000;
   vertical-align: middle;
   border-bottom: 1px solid #000000;
@@ -4559,101 +4559,134 @@ input:checked + .f-slider::before { transform: translateX(16px); }
 }
 
 .rcpt-items-table td {
-  padding: 3px 1px;
+  padding: 3.5px 3px;
   vertical-align: top;
+  text-align: left;
   color: #000000;
-  font-size: 7.8pt;
+  font-size: 6.8pt;
   line-height: 1.25;
   box-sizing: border-box;
 }
 
-/* Explicit alignment & width for all columns on both TH and TD */
+/* Explicit left-alignment & shrink-to-fit sizing for all columns on both TH and TD */
 .rcpt-items-table th.col-num,
 .rcpt-items-table td.col-num {
-  width: 5%;
+  width: 1%;
+  padding-left: 0;
   text-align: left;
   white-space: nowrap;
 }
 
 .rcpt-items-table th.col-item,
 .rcpt-items-table td.col-item {
-  width: 32%;
+  width: auto;
+  min-width: 60px;
   text-align: left;
-  font-weight: 600;
+  white-space: normal;
   word-break: break-word;
   overflow-wrap: break-word;
-  padding-right: 2px;
+}
+
+.rcpt-items-table td.col-item {
+  font-weight: 600;
 }
 
 .rcpt-items-table th.col-unit,
 .rcpt-items-table td.col-unit {
-  width: 10%;
-  text-align: center;
+  width: 1%;
+  text-align: left;
   white-space: nowrap;
 }
 
 .rcpt-items-table th.col-qty,
 .rcpt-items-table td.col-qty {
-  width: 7%;
-  text-align: center;
-  font-weight: 700;
+  width: 1%;
+  text-align: left;
   white-space: nowrap;
+}
+
+.rcpt-items-table td.col-qty {
+  font-weight: 700;
 }
 
 .rcpt-items-table th.col-mrp,
 .rcpt-items-table td.col-mrp {
-  width: 11%;
-  text-align: right;
-  font-family: 'JetBrains Mono', monospace;
+  width: 1%;
+  text-align: left;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .rcpt-items-table th.col-rate,
 .rcpt-items-table td.col-rate {
-  width: 11%;
-  text-align: right;
-  font-weight: 700;
-  font-family: 'JetBrains Mono', monospace;
+  width: 1%;
+  text-align: left;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
+.rcpt-items-table td.col-rate {
+  font-weight: 700;
+}
+
 .rcpt-items-table th.col-tax,
 .rcpt-items-table td.col-tax {
-  width: 9%;
-  text-align: right;
-  font-family: 'JetBrains Mono', monospace;
+  width: 1%;
+  text-align: left;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .rcpt-items-table th.col-amt,
 .rcpt-items-table td.col-amt {
-  width: 15%;
-  text-align: right;
-  font-weight: 800;
-  font-family: 'JetBrains Mono', monospace;
+  width: 1%;
+  padding-right: 0;
+  text-align: left;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.rcpt-items-table td.col-amt {
+  font-weight: 800;
 }
 
 /* 58mm Thermal Sizing */
 .compact-58mm .rcpt-items-table,
 .size-58mm .rcpt-items-table {
-  font-size: 6.8pt;
+  font-size: 5.8pt;
 }
 
 .compact-58mm .rcpt-items-table th,
 .size-58mm .rcpt-items-table th {
-  font-size: 6.2pt;
-  padding: 2px 0.5px;
+  font-size: 5.4pt;
+  padding: 2.5px 2px;
 }
 
 .compact-58mm .rcpt-items-table td,
 .size-58mm .rcpt-items-table td {
-  font-size: 6.8pt;
-  padding: 2px 0.5px;
+  font-size: 5.8pt;
+  padding: 2.5px 2px;
+}
+
+.compact-58mm .rcpt-items-table th.col-num,
+.compact-58mm .rcpt-items-table td.col-num,
+.size-58mm .rcpt-items-table th.col-num,
+.size-58mm .rcpt-items-table td.col-num {
+  padding-left: 0;
+}
+
+.compact-58mm .rcpt-items-table th.col-amt,
+.compact-58mm .rcpt-items-table td.col-amt,
+.size-58mm .rcpt-items-table th.col-amt,
+.size-58mm .rcpt-items-table td.col-amt {
+  padding-right: 0;
+}
+
+.compact-58mm .rcpt-items-table th.col-item,
+.compact-58mm .rcpt-items-table td.col-item,
+.size-58mm .rcpt-items-table th.col-item,
+.size-58mm .rcpt-items-table td.col-item {
+  min-width: 42px;
 }
 
 /* Totals Section */
@@ -4945,7 +4978,7 @@ input:checked + .f-slider::before { transform: translateX(16px); }
   .thermal-receipt table {
     display: table !important;
     width: 100% !important;
-    table-layout: fixed !important;
+    table-layout: auto !important;
   }
 
   .thermal-receipt thead {
