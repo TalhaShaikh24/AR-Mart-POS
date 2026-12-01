@@ -209,7 +209,9 @@ body {
 .f-header-left {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1rem;
+  min-width: 0;
+  flex-shrink: 0;
 }
 
 /* Logo container in header: Crisp White Badge with subtle elevation so logo is 100% visible */
@@ -217,12 +219,13 @@ body {
   display: flex;
   align-items: center;
   background: #ffffff;
-  padding: 6px 18px;
+  padding: 5px 14px;
   border-radius: var(--r-xl);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.20);
   border: 2px solid #ffffff;
   transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .f-logo-wrap:hover {
@@ -234,7 +237,8 @@ body {
   width: 1px;
   height: 36px;
   background: rgba(255, 255, 255, 0.20);
-  margin: 0 0.25rem;
+  margin: 0 0.15rem;
+  flex-shrink: 0;
 }
 
 .f-terminal-info {
@@ -242,9 +246,11 @@ body {
   flex-direction: column;
   line-height: 1.25;
   background: rgba(255, 255, 255, 0.10);
-  padding: 6px 14px;
+  padding: 5px 12px;
   border-radius: var(--r-md);
   border: 1px solid rgba(255, 255, 255, 0.15);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .f-terminal-label {
@@ -275,7 +281,9 @@ body {
 .f-header-right {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
+  min-width: 0;
+  flex-shrink: 1;
 }
 
 /* Header Action Buttons */
@@ -283,13 +291,14 @@ body {
   background: rgba(255, 255, 255, 0.15);
   border: 1px solid rgba(255, 255, 255, 0.25);
   color: #ffffff;
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--r-md);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  flex-shrink: 0;
   transition: all 0.18s ease;
 }
 
@@ -301,16 +310,18 @@ body {
 .f-text-btn {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   background: rgba(255, 255, 255, 0.15);
   border: 1px solid rgba(255, 255, 255, 0.25);
   color: #ffffff;
-  padding: 0 14px;
-  height: 38px;
+  padding: 0 12px;
+  height: 36px;
   border-radius: var(--r-md);
-  font-size: 0.80rem;
+  font-size: 0.78rem;
   font-weight: 700;
   font-family: inherit;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: all 0.18s ease;
 }
@@ -775,8 +786,10 @@ body {
 /* Order Table Header */
 .f-table-head {
   display: grid;
-  grid-template-columns: 2.4fr 1.1fr 1.3fr 1.1fr 44px;
-  padding: 12px 16px;
+  grid-template-columns: minmax(140px, 2.4fr) minmax(70px, 1fr) minmax(105px, 1.2fr) minmax(75px, 1fr) 40px;
+  gap: 8px;
+  align-items: center;
+  padding: 12px 14px;
   background: var(--bg-subtle);
   border-radius: var(--r-md);
   margin-bottom: 8px;
@@ -809,7 +822,8 @@ body {
 
 .f-order-row {
   display: grid;
-  grid-template-columns: 2.4fr 1.1fr 1.3fr 1.1fr 44px;
+  grid-template-columns: minmax(140px, 2.4fr) minmax(70px, 1fr) minmax(105px, 1.2fr) minmax(75px, 1fr) 40px;
+  gap: 8px;
   align-items: center;
   padding: 12px 14px;
   background: var(--bg-subtle);
@@ -828,6 +842,7 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
 }
 
 .f-prod-thumb {
@@ -847,6 +862,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
 }
 
 .f-prod-name {
@@ -854,6 +870,7 @@ body {
   font-weight: 700;
   color: var(--text-primary);
   line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .f-prod-sku {
@@ -2872,7 +2889,7 @@ input:checked + .f-slider::before { transform: translateX(16px); }
   background: var(--bg-subtle);
   border: 1.5px dashed var(--brand-blue-border);
   border-radius: var(--r-lg);
-  padding: 10px 14px;
+  padding: 10px 12px;
   margin-bottom: 12px;
   flex-wrap: wrap;
   width: 100%;
@@ -2887,27 +2904,29 @@ input:checked + .f-slider::before { transform: translateX(16px); }
   flex-direction: column;
   gap: 3px;
   box-sizing: border-box !important;
-  min-width: 0 !important;
 }
 
 .inline-field-label {
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   font-weight: 700;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .inline-input-name,
 .inline-select-cat,
 .inline-select-unit,
 .inline-input-num {
-  height: 38px;
+  height: 36px;
   border-radius: var(--r-md);
   border: 1.5px solid var(--border-md);
   background: var(--surface);
-  padding: 0 10px;
-  font-size: 0.82rem;
+  padding: 0 8px;
+  font-size: 0.80rem;
   color: var(--text-primary);
   outline: none;
   width: 100% !important;
@@ -2926,24 +2945,27 @@ input:checked + .f-slider::before { transform: translateX(16px); }
 }
 
 .inline-name-col {
-  flex: 2;
-  min-width: 140px;
+  flex: 2 1 160px;
+  min-width: 160px;
   box-sizing: border-box !important;
 }
 
 .inline-cat-col {
-  flex: 1.2;
-  min-width: 110px;
+  flex: 1.2 1 115px;
+  min-width: 115px;
   box-sizing: border-box !important;
 }
 
 .inline-unit-col {
-  width: 90px;
+  flex: 0 0 84px;
+  width: 84px;
   box-sizing: border-box !important;
 }
 
 .inline-num-col {
-  width: 78px;
+  flex: 0 1 70px;
+  min-width: 66px;
+  width: 70px;
   box-sizing: border-box !important;
 }
 
@@ -2954,12 +2976,13 @@ input:checked + .f-slider::before { transform: translateX(16px); }
 }
 
 .inline-qty-col {
-  width: 90px;
+  flex: 0 0 86px;
+  width: 86px;
   box-sizing: border-box !important;
 }
 
 .inline-qty-pill {
-  height: 38px;
+  height: 36px;
   width: 100% !important;
   max-width: 100% !important;
   box-sizing: border-box !important;
@@ -3818,8 +3841,27 @@ input:checked + .f-slider::before { transform: translateX(16px); }
    RESPONSIVE MEDIA QUERIES (Mobile, Tablet, Laptop, Desktop)
    ===================================================================== */
 
-/* ─── 1. LAPTOPS & SMALL DESKTOPS (<= 1200px) ─── */
-@media (max-width: 1200px) {
+/* ─── 1. LAPTOPS & SMALL DESKTOPS (<= 1400px & <= 1280px) ─── */
+@media (max-width: 1400px) {
+  .fidelity-header {
+    padding: 0 1rem;
+  }
+
+  .f-header-left {
+    gap: 0.75rem;
+  }
+
+  .f-header-right {
+    gap: 0.4rem;
+  }
+
+  .f-text-btn {
+    padding: 0 10px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 1280px) {
   .fidelity-container {
     width: 98%;
     padding: 1.25rem;
@@ -3830,17 +3872,9 @@ input:checked + .f-slider::before { transform: translateX(16px); }
     gap: 1.25rem;
   }
 
-  .f-header-left {
-    gap: 0.75rem;
-  }
-
-  .f-terminal-info {
+  .f-terminal-info,
+  .f-header-divider {
     display: none;
-  }
-
-  .f-text-btn {
-    padding: 0 10px;
-    font-size: 0.75rem;
   }
 }
 
